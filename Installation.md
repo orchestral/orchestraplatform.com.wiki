@@ -3,6 +3,7 @@
 1. [VirtualBox](https://www.virtualbox.org/wiki/Downloads)
 2. [Vagrant](http://www.vagrantup.com/downloads.html)
 3. NPM
+4. [Composer](https://getcomposer.org)
 
 ## Installing
 
@@ -15,4 +16,12 @@ First you need to clone the repository:
 Once that is done, navigate to the root directory via terminal:
 
     cd orchestraplatform.com
+
+Now, we need to start installing composer dependencies:
+
+    composer run-script post-root-package-install
+
+And finally:
+
+    composer install --prefer-dist
 
