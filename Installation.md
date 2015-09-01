@@ -9,6 +9,8 @@
 
 ### Base Installation
 
+#### Get Repository via Git
+
 First you need to clone the repository:
 
     git clone git@github.com:orchestral/orchestraplatform.com.git
@@ -18,6 +20,8 @@ First you need to clone the repository:
 Once that is done, navigate to the root directory via terminal:
 
     cd orchestraplatform.com
+
+#### Setup Composer
 
 Now, we need to start installing composer dependencies:
 
@@ -43,7 +47,11 @@ Once you have it downloaded, in your project directory run the following command
 
     ./vendor/bin/homestead make
 
-You should be able to see `Homestead.yaml` and `Vagrantfile` available on your root directory. Now we need to edit the configuration:
+You should be able to see `Homestead.yaml` and `Vagrantfile` available on your root directory.
+
+#### Update Homestead.yaml
+
+Now we need to edit the configuration:
 
 ```yaml
 ip: "192.168.22.100"
@@ -73,9 +81,23 @@ variables:
       value: FXTZFEnCczrbegS0DQ8GN0fzZvlN8ast
 ```
 
+#### Provision
+
 And you're ready to provision your vagrant:
 
     vagrant up
+
+#### Update the Hosts File
+
+Don't forget to add the "domains" for your Nginx sites to the `hosts` file on your machine! The `hosts` file will redirect your requests for the local domains into your Homestead environment. On Mac and Linux, this file is located at `/etc/hosts`. On Windows, it is located at `C:\Windows\System32\drivers\etc\hosts`. The lines you add to this file will look like the following:
+
+    192.168.22.100 orchestraplatform.app blog.orchestraplatform.app
+
+> Make sure the IP address listed is the one you set in your `Homestead.yaml` file.
+
+Once you have added the domain to your `hosts` file, you can access the site via your web browser!
+
+    http://orchestraplatform.app
 
 
 
